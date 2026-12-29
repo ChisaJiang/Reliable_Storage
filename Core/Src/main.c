@@ -25,7 +25,8 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include <stdio.h>
+#include "spif.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -46,7 +47,7 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-
+spif_t flash;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -93,7 +94,15 @@ int main(void)
   MX_USART1_UART_Init();
   MX_SPI1_Init();
   /* USER CODE BEGIN 2 */
-
+  if (spif_init(&flash, &hspi1, SPI1_CS_GPIO_Port, SPI1_CS_Pin) == SPIF_ERR_NONE)
+  {
+    uint8_t data[64] = "Hello, flash";
+    uint8_t rx[64];
+    spif_erase_sector(&flash, 0);
+    spif_write(&flash, 0, data, sizeof(data));
+    spif_read(&flash, 0, rx, sizeof(rx));
+    printf("Read: %s\n", rx);
+  }
   /* USER CODE END 2 */
 
   /* Infinite loop */
