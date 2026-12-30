@@ -36,7 +36,7 @@
      OSAL_RTOS_CMSIS_V2  FreeRTOS through CMSIS-RTOS v2, cmsis_os2.h
      OSAL_RTOS_THREADX   ThreadX, tx_api.h
    Every NimaLTD library that uses osal follows this one setting. */
-#define OSAL_RTOS           OSAL_RTOS_NONE
+#define OSAL_RTOS           OSAL_RTOS_CMSIS_V2
 
 /* USER CODE END OSAL_CONFIGURATION */
 

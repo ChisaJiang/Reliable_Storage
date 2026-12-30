@@ -36,7 +36,7 @@
                             with an RTOS, for other threads
    With DMA, give the SPI a DMA channel for TX and one for RX in CubeMX, and
    turn on the SPI global interrupt. */
-#define SPIF_TRANSFER                   SPIF_TRANSFER_POLLING
+#define SPIF_TRANSFER                   SPIF_TRANSFER_DMA
 
 /* By polling, the most spif_read_nb() and spif_process() read in one call, in
    bytes, from 1 to 32768: spif_read_nb() reads the first piece and each
